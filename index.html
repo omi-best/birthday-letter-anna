@@ -9,7 +9,7 @@
 <title>A little letter for you</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&amp;display=swap" rel="stylesheet">
 <style>
 :root {
   color-scheme: light;
@@ -18,17 +18,18 @@
   --text: #4c3d39;
   --muted: #79544d;
   --line: #cbaea0;
-  --serif: "Playfair Display", Georgia, serif;
-  --hand: "Caveat", "Segoe Print", cursive;
+  --mono: "IBM Plex Mono", "Courier New", monospace;
 }
 
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   color: var(--text);
   background: radial-gradient(ellipse at 80% 30%, #f3e4d8 0%, transparent 52%), var(--paper);
-  font-family: "DM Sans", system-ui, sans-serif;
+  font-family: var(--mono);
 }
+
 body::before {
   position: fixed;
   z-index: 2;
@@ -38,7 +39,9 @@ body::before {
   opacity: .15;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.81' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' opacity='.25' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
 }
+
 .postcard { width: min(1110px, calc(100% - 112px)); margin: 34px auto 0; }
+
 .masthead {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -48,6 +51,7 @@ body::before {
   padding: 12px 0;
   color: var(--wine);
 }
+
 .masthead p, .route small {
   margin: 0;
   font-size: .72rem;
@@ -55,7 +59,9 @@ body::before {
   letter-spacing: .2em;
   text-transform: uppercase;
 }
+
 .masthead p:last-child { text-align: right; }
+
 .postmark {
   display: grid;
   place-items: center;
@@ -66,6 +72,7 @@ body::before {
   font-size: 1.25rem;
   transform: rotate(-12deg);
 }
+
 .cover {
   display: grid;
   grid-template-columns: minmax(0, 1.47fr) minmax(0, 1fr);
@@ -73,15 +80,40 @@ body::before {
   gap: clamp(32px, 5.1vw, 86px);
   padding: 62px 26px 58px 26px;
 }
+
 .french, figcaption, footer, .signature {
-  font-family: var(--hand);
   font-weight: 600;
   color: var(--wine);
 }
-.french { font-size: clamp(1.55rem, 3vw, 2rem); margin: 0 0 .52rem; transform: rotate(-3deg); transform-origin: left; }
-h1 { color: var(--wine); font: 700 clamp(3rem, 6.4vw, 6.15rem)/.99 var(--serif); letter-spacing: -.065em; margin: 0; }
-h1 em { display: inline-block; padding: .06em .1em .1em 0; font-weight: 500; color: #985965; }
-.lede { max-width: 30ch; font-size: clamp(1rem, 1.6vw, 1.12rem); line-height: 1.65; margin: 20px 0 25px; }
+
+.french {
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  margin: 0 0 .52rem;
+  transform: rotate(-3deg);
+  transform-origin: left;
+}
+
+h1 {
+  color: var(--wine);
+  font: 700 clamp(2.5rem, 5.1vw, 4.75rem)/.99 var(--mono);
+  letter-spacing: -.065em;
+  margin: 0;
+}
+
+h1 em {
+  display: inline-block;
+  padding: .06em .1em .1em 0;
+  font-weight: 500;
+  color: #985965;
+}
+
+.lede {
+  max-width: 30ch;
+  font-size: clamp(1rem, 1.6vw, 1.12rem);
+  line-height: 1.65;
+  margin: 20px 0 25px;
+}
+
 .letter-link {
   display: inline-flex;
   align-items: center;
@@ -97,9 +129,11 @@ h1 em { display: inline-block; padding: .06em .1em .1em 0; font-weight: 500; col
   font-size: .9rem;
   transition: background-color .18s;
 }
+
 .letter-link span { font-size: 1.15rem; }
 .letter-link:hover { background: #81394a; }
 :focus-visible { outline: 2px solid var(--wine); outline-offset: 5px; }
+
 .keepsake {
   position: relative;
   width: 100%;
@@ -110,7 +144,16 @@ h1 em { display: inline-block; padding: .06em .1em .1em 0; font-weight: 500; col
   box-shadow: 2px 8px 18px #5835251f, 0 1px 2px #58352523;
   transform: rotate(4deg);
 }
-.keepsake img { display: block; width: 100%; aspect-ratio: 1 / 1.06; height: auto; object-fit: cover; background: #e7d6c2; }
+
+.keepsake img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1.06;
+  height: auto;
+  object-fit: cover;
+  background: #e7d6c2;
+}
+
 .tape {
   position: absolute;
   z-index: 1;
@@ -122,14 +165,26 @@ h1 em { display: inline-block; padding: .06em .1em .1em 0; font-weight: 500; col
   background: repeating-linear-gradient(100deg, #bd78752b 0px 1px, transparent 1px 4px), #dfae9dbb;
   clip-path: polygon(2% 0, 99% 4%, 97% 18%, 100% 35%, 97% 51%, 100% 70%, 97% 85%, 99% 100%, 0 98%, 3% 81%, 0 65%, 4% 48%, 1% 28%, 4% 17%);
 }
+
 figcaption { font-size: 1.52rem; text-align: center; margin: 6px 0 3px; }
-.route { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: clamp(14px, 4vw, 44px); border-block: 1px solid var(--line); padding: 14px 24px 17px; color: var(--wine); }
+
+.route {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(14px, 4vw, 44px);
+  border-block: 1px solid var(--line);
+  padding: 14px 24px 17px;
+  color: var(--wine);
+}
+
 .route small { display: block; color: var(--muted); }
-.route div > span { font: 600 1.4rem var(--serif); }
+.route div > span { font: 600 1.4rem var(--mono); }
 .route div:last-child { text-align: right; }
 .thread { display: flex; align-items: center; gap: 9px; }
 .thread::before, .thread::after { content: ""; flex: 1; border-top: 1px dashed #ad7c72; }
 .thread span { transform: rotate(-10deg); }
+
 .letter {
   width: min(665px, 100%);
   margin: 48px auto 0;
@@ -138,6 +193,7 @@ figcaption { font-size: 1.52rem; text-align: center; margin: 6px 0 3px; }
   border: 1px solid var(--line);
   box-shadow: 3px 4px 0 #e7d2c6;
 }
+
 summary {
   display: flex;
   align-items: center;
@@ -147,33 +203,45 @@ summary {
   list-style: none;
   color: var(--wine);
   cursor: pointer;
-  font: 600 1.3rem var(--serif);
+  font: 600 1.3rem var(--mono);
 }
+
 summary::-webkit-details-marker { display: none; }
 summary:hover { background: #f9eee2; }
 .summary-icon::before { content: "+"; }
 .letter[open] .summary-icon::before { content: "−"; }
-article { border-top: 1px solid #e9d8cd; margin: 0 clamp(19px, 5vw, 36px); padding: 23px 0 19px; }
-h2 { font: 600 italic 2rem var(--serif); color: var(--wine); margin: 0 0 18px; }
+
+article {
+  border-top: 1px solid #e9d8cd;
+  margin: 0 clamp(19px, 5vw, 36px);
+  padding: 23px 0 19px;
+}
+
+h2 { font: italic 600 2rem var(--mono); color: var(--wine); margin: 0 0 18px; }
 article p { font-size: 1rem; line-height: 1.76; margin: 0 0 14px; }
 article .signature { font-size: 2rem; margin: 18px 0 0; }
 footer { text-align: center; font-size: 1.42rem; padding: 34px 0 30px; }
+
 @media (max-width: 890px) {
   .postcard { width: calc(100% - 66px); }
   .cover { padding-inline: 12px; gap: 34px; }
 }
+
 @media (max-width: 630px) {
   .postcard { width: calc(100% - 36px); margin-top: 18px; }
   .masthead p { letter-spacing: .1em; font-size: .66rem; }
   .masthead { padding-block: 9px; }
   .cover { grid-template-columns: 1fr; padding: 38px 8px 35px; gap: 36px; }
-  h1 { font-size: clamp(2.62rem, 10.7vw, 4.1rem); }
+  h1 { font-size: clamp(2rem, 9.4vw, 3.6rem); }
   .lede { margin: 14px 0 20px; }
   .keepsake { width: min(86%, 335px); justify-self: center; transform: rotate(3deg); }
   .route { padding-inline: 8px; }
   .letter { margin-top: 32px; }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
 </style>
 </head>
 <body>
@@ -194,11 +262,12 @@ footer { text-align: center; font-size: 1.42rem; padding: 34px 0 30px; }
 
     <figure class="keepsake">
       <div class="tape" aria-hidden="true"></div>
-      <img src="./anna.jpeg" width="1151" height="1149" alt="Photo of Anna">      <figcaption>MY CUTIEE</figcaption>
+      <img src="./anna.jpeg" width="1151" height="1149" alt="Photo of Anna">
+      <figcaption>MY CUTIEE</figcaption>
     </figure>
   </section>
 
-  <div class="route" aria-label="From India to France">
+  <div class="route" aria-label="From omi to you">
     <div><small>From</small><span>omi</span></div>
     <div class="thread" aria-hidden="true"><span>♡</span></div>
     <div><small>To</small><span>you</span></div>
@@ -210,23 +279,24 @@ footer { text-align: center; font-size: 1.42rem; padding: 34px 0 30px; }
       <h2>Hey beautiful!</h2>
       <p>I know we don’t talk as often as I’d want. Sometimes I’ll think of something I want to say to you and I don't get the chance. So I wanted to make this cute thing. I love you, and I miss you a lot.</p>
       <p>I’m really glad we’ve had these past couple of years to know each other. I .</p>
-      <p>I hope you get to come back to India in February. I wanna hug you and I want to you come to my house for the first time <3 </p>
+      <p>I hope you get to come back to India in February. I wanna hug you and I want to you come to my house for the first time &lt;3</p>
       <p>Happy birthday Anna! I hope you feel so loved because I love you!</p>
       <p class="signature">Love you. <span aria-hidden="true">♡</span></p>
     </article>
   </details>
 
- <footer>
-  COME TO INDIA SOON!!!! <span aria-hidden="true">♡</span>
-  <img
-    src="./cat.webp"
-    alt=""
-    width="68"
-    height="68"
-    style="vertical-align: middle; margin-left: -8px;"
-  >
-</footer>
+  <footer>
+    COME TO INDIA SOON!!!! <span aria-hidden="true">♡</span>
+    <img
+      src="./cat.webp"
+      alt=""
+      width="68"
+      height="68"
+      style="vertical-align: middle; margin-left: -8px;"
+    >
+  </footer>
 </main>
+
 <script>
 const letter = document.querySelector("#letter");
 const openLink = document.querySelector(".letter-link");
